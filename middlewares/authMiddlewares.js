@@ -35,7 +35,19 @@ const verifyAdmin = (req, res, next) => {
     });
 };
 
+const verifyMechanic =(req, res, next) => {
+    verifyToken(req, res, ()=> {
+        if (req.user.role !== 'mechanic') {
+            return res.status(403).json({
+                message: "Access Denied: mechanic only"
+            });
+        }
+        next()
+    });
+};
+
 module.exports = {
     verifyToken,
-    verifyAdmin
+    verifyAdmin,
+    verifyMechanic
 }
