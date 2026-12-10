@@ -1,18 +1,30 @@
 const express = require('express');
 const cookieParser = require('cookie-parser');
+const rateLimit = require('express-rate-limit');
 const cors = require('cors');
+
+const authRouter = require('./routes/authRoutes');
 
 const app = express();
 
-app.use(express.json());
-app.use(cookieParser());
-app.use(cors({
-    origin: 'http://localhost:3000',
-    credentials: true
-}));
-
-app.get('/', (req, res) => {
-    res.status(200).json({message: 'Autocare API is running'});
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  message: { message: 'Too many requests from this IP, please try again later.' }
 });
 
-module.exports = {app};
+app.use(express.json());
+app.use(cors({
+  origin: 'http://localhost:5000',
+  credentials: true
+}));
+app.use(cookieParser());
+app.use(limiter);
+
+app.use('/auth', authRouter);
+
+app.get('/', (req, res) => {
+  res.status(200).json({ message: 'AutoCare API is online' });
+});
+
+module.exports = { app };
