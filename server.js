@@ -3,7 +3,8 @@ const{
     db,
     createUserTable,
     createServiceTable,
-    createBookingTable
+    createBookingTable,
+    createMechanicTable
 } = require('./db.js');
 
 
@@ -14,6 +15,9 @@ async function startServer() {
     try {
         await db.query(createUserTable);
         console.log('User table ready');
+
+        await db.query(createMechanicTable);
+        console.log('Mechanic table ready');
 
         await db.query(createServiceTable);
         console.log('Service table ready');
