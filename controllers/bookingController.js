@@ -1,15 +1,14 @@
 const {db} = require('../db');
 const {sanitizeInput} = require('../utils/validators');
 
-const VALID_TIME_SLOTS = ['9:00', '11:00', '13:00', '15:00', '17:00'];
-const DAY_NAMES = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+const VALID_TIME_SLOTS = ['09:00', '11:00', '13:00', '15:00', '17:00'];
+const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 const getDayName = (dateString) => {
     const dateObj = new Date(`${dateString}T00:00:00`);
     if (Number.isNaN(dateObj.getTime())) return null;
-    return DAY_NAMES[dateObj.getDate()];
+    return DAY_NAMES[dateObj.getDay()];
 };
-
 
 
 const getAvailableSlots = async (req, res) => {
@@ -22,7 +21,7 @@ const getAvailableSlots = async (req, res) => {
 
     const dayName = getDayName(date);
     if(!dayName) {
-        return res.status(400).json({meesage: 'Invalid date format. Use YYYY-MM-DD'});
+        return res.status(400).json({message: 'Invalid date format. Use YYYY-MM-DD'});
     }
 
     try{
@@ -36,7 +35,7 @@ const getAvailableSlots = async (req, res) => {
         }
 
         const allowedDays = services[0].AVAILABLE_DAYS.split(',');
-        if (!allowedDays.include(dayName)) {
+        if (!allowedDays.includes(dayName)) {
             return res.status(200).json({
                 available_slots:[],
                 message: `${services[0].SERVICE_NAME} is only available on: ${services[0].AVAILABLE_DAYS}`
@@ -105,7 +104,10 @@ const createBooking = async (req, res) => {
             message: `Invalid time_slot. Allowed slots: ${VALID_TIME_SLOTS.join(', ')}`
         });
     }
-
+    const todayStr = new Date().toISOString().split('T')[0];
+    if (appointment_date < todayStr) {
+        return res.status(400).json({ message: 'Appointment date cannot be in the past' });
+}
     const dayName = getDayName(appointment_date);
     if (!dayName) {
         return res.status(400).json({ message: 'Invalid appointment_date. Use YYYY-MM-DD' });
@@ -158,7 +160,7 @@ const createBooking = async (req, res) => {
             [userId, serviceId, cleanCar, cleanPlate, appointment_date, time_slot]
         );
         
-        return res.satus(201).json({
+        return res.status(201).json({
             message: 'Booking created successfully and is pending mechanic assignment',
             booking_id: result.insertId
         });

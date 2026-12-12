@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:5000/bookings/1/assign
+method: PUT
+body:
+  type: json
+  content: '{"mechanic_id": 1}'
+order: 3000

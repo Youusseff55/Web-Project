@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:5000/bookings
+method: POST
+body:
+  type: json
+  content: '{"service_id":1,"car_model":"Honda Civic 2021","plate_number":"XYZ 9876","appointment_date":"2026-12-14","time_slot":"11:00"}'
+order: 6000

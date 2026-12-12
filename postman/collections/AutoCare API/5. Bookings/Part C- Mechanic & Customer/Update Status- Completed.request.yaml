@@ -1,0 +1,8 @@
+$kind: http-request
+name: "Update Status: Completed"
+url: http://localhost:5000/bookings/1/status
+method: PUT
+body:
+  type: json
+  content: '{"status":"Completed"}'
+order: 5000

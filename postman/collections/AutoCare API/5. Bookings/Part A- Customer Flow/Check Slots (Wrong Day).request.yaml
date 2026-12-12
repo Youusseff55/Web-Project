@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:5000/bookings/available-slots?service_id=1&date=2026-12-15
+method: GET
+queryParams:
+  service_id: "1"
+  date: 2026-12-15
+order: 2000

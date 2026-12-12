@@ -2,7 +2,7 @@ const express = require('express');
 const {
     createMechanic,
     getAllMechanics,
-    getAvailibleMechanics,
+    getAvailableMechanics,
     deleteMechanic
 } = require('../controllers/mechanicController');
 const { verifyAdmin } = require('../middlewares/authMiddlewares');
@@ -13,7 +13,7 @@ mechanicRouter.use(verifyAdmin);
 
 mechanicRouter.post('/', createMechanic);
 mechanicRouter.get('/', getAllMechanics);
-mechanicRouter.get('/availible', getAvailibleMechanics);
+mechanicRouter.get('/available', getAvailableMechanics);
 mechanicRouter.delete('/:id', deleteMechanic);
 
 module.exports = mechanicRouter;

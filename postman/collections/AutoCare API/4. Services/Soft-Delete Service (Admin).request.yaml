@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:5000/services/2
+method: DELETE
+order: 12000

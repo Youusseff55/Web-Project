@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:5000/users/1
+method: GET
+order: 3000

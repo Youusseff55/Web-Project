@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:5000/auth/logout
+method: POST
+order: 13000

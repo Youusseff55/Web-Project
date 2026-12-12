@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:5000/bookings/2/status
+method: PUT
+body:
+  type: json
+  content: '{"status":"In Progress"}'
+order: 2000

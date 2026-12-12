@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:5000/services/abc
+method: GET
+order: 7000

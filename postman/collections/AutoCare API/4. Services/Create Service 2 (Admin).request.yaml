@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:5000/services
+method: POST
+body:
+  type: json
+  content: '{"service_name":"Brake Pad Replacement","category":"Brakes","price":120,"duration_hours":2,"available_days":"Tue,Thu,Sat"}'
+order: 2000

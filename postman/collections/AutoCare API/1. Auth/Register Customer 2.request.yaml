@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:5000/auth/register
+method: POST
+body:
+  type: json
+  content: '{"username":"sara","email":"sara@autocare.com","password":"Password@123"}'
+order: 3000

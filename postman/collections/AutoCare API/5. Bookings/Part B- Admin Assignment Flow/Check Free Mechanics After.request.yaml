@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:5000/mechanics/available?date=2026-12-14&time_slot=09:00
+method: GET
+queryParams:
+  date: 2026-12-14
+  time_slot: 09:00
+body:
+  type: json
+  content: ""
+order: 4000

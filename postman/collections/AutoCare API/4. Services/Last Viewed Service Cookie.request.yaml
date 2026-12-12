@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:5000/services/last-viewed
+method: GET
+order: 9000

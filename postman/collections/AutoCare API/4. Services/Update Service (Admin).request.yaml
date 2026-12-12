@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:5000/services/1
+method: PUT
+body:
+  type: json
+  content: '{"price":75}'
+order: 10000

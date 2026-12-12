@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:5000/users/1
+method: PUT
+body:
+  type: json
+  content: "{}"
+order: 7000

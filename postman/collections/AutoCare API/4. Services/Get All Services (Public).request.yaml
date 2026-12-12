@@ -1,0 +1,5 @@
+$kind: http-request
+url: http://localhost:5000/services
+method: GET
+examples: .resources/Get All Services (Public).resources/examples
+order: 5000

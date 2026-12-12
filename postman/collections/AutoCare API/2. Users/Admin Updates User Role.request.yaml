@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:5000/users/3
+method: PUT
+body:
+  type: json
+  content: '{"role":"admin"}'
+order: 9000

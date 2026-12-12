@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:5000/mechanics
+method: POST
+body:
+  type: json
+  content: '{"username":"ali","email":"ali@autocare.com","password":"Password@123","phone":"01011111111","experience_years":-2}'
+order: 4000

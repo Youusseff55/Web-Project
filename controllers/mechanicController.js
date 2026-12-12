@@ -106,7 +106,7 @@ try {
 };
 
 
-const getAvailibleMechanics = async(req,res) =>{
+const getAvailableMechanics = async(req,res) =>{
     const {date, time_slot} = req.query;
 
     if(!date || !time_slot) {
@@ -182,6 +182,6 @@ const deleteMechanic = async (req, res) =>{
 module.exports = {
     createMechanic,
     getAllMechanics,
-    getAvailibleMechanics,
+    getAvailableMechanics,
     deleteMechanic
 }

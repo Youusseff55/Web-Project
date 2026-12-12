@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:5000/services
+method: POST
+body:
+  type: json
+  content: '{"service_name":"Full Synthetic Oil Change","category":"Routine Maintenance","price":65,"duration_hours":1,"available_days":"mon, wed, fri"}'
+order: 1000

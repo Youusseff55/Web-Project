@@ -1,0 +1,5 @@
+$kind: http-request
+name: Access /auth/me Logged Out
+url: http://localhost:5000/auth/me
+method: GET
+order: 14000

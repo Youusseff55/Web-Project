@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:5000/auth/login
+method: POST
+body:
+  type: json
+  content: '{"email":"unknown@autocare.com","password":"Password@123"}'
+order: 11000

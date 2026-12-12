@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:5000/bookings/my-bookings
+method: GET
+order: 10000
